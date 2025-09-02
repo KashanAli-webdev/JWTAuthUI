@@ -1,0 +1,28 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">Weather Dashboard</a>
+    <div class="d-flex">
+      <button class="btn btn-outline-light" (click)="UserSignOut()">Sign Out</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container my-5">
+  <h2 class="mb-4 text-center">Weather Forecast</h2>
+
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let forecast of forecasts">
+      <div class="card card-weather text-center p-3">
+        <div class="card-body">
+          <h5 class="card-title text-primary">{{ forecast.city }}</h5>
+          <p class="card-text fs-4 fw-bold text-danger">
+            🌡 {{ forecast.temperatureC }}°C
+          </p>
+          <p class="text-muted">{{ forecast.summary }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
